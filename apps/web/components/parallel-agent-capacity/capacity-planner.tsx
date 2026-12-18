@@ -6,6 +6,7 @@ import { type ReactNode, useId, useMemo, useState } from "react";
 import { LogoMark } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { estimateParallelCapacity } from "@/lib/parallel-agent-capacity";
+import { PROVIDER_PRESETS } from "@/lib/parallel-agent-capacity-presets";
 
 type HoursUnit = "minutes" | "hours" | "days";
 
@@ -101,6 +102,20 @@ export function CapacityPlanner() {
 		useState<HoursUnit>("minutes");
 	const [usagePerTask, setUsagePerTask] = useState(10);
 	const [margin, setMargin] = useState(20);
+	const [presetId, setPresetId] = useState("custom");
+
+	const selectedPreset = PROVIDER_PRESETS.find(
+		(preset) => preset.id === presetId,
+	);
+
+	function applyPreset(id: string) {
+		setPresetId(id);
+		const preset = PROVIDER_PRESETS.find((candidate) => candidate.id === id);
+		if (!preset) return;
+		setWindowValue(preset.windowValue);
+		setWindowUnit(preset.windowUnit);
+		setAllowance(preset.allowance ?? Number.NaN);
+	}
 
 	const windowHours = windowValue * UNIT_TO_HOURS[windowUnit];
 	const taskDurationHours = taskDuration * UNIT_TO_HOURS[taskDurationUnit];
@@ -176,6 +191,40 @@ export function CapacityPlanner() {
 						You can usually find the exact figures on your account&apos;s
 						billing or usage page.
 					</p>
+					<div className="mt-4 flex flex-col gap-1.5">
+						<label
+							htmlFor="preset"
+							className="text-heading text-sm font-medium"
+						>
+							Start from a published plan
+						</label>
+						<select
+							id="preset"
+							value={presetId}
+							onChange={(event) => applyPreset(event.target.value)}
+							className="border-border bg-card text-heading focus-visible:ring-heading/60 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none sm:w-auto"
+						>
+							<option value="custom">Custom (enter your own numbers)</option>
+							{PROVIDER_PRESETS.map((preset) => (
+								<option key={preset.id} value={preset.id}>
+									{preset.label}
+								</option>
+							))}
+						</select>
+					</div>
+					{selectedPreset && (
+						<div className="border-border bg-elevated mt-3 rounded-lg border p-3 text-xs leading-5">
+							<p className="text-muted-foreground">{selectedPreset.note}</p>
+							<a
+								href={selectedPreset.sourceHref}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="text-heading mt-1.5 inline-block underline underline-offset-2"
+							>
+								{selectedPreset.sourceLabel} ↗
+							</a>
+						</div>
+					)}
 					<div className="mt-4 grid gap-5 sm:grid-cols-2">
 						<NumberField
 							label="Usage allowance per reset window"
