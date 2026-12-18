@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		})),
 		...[
 			"/tools/dither",
+			"/tools/parallel-agent-capacity",
 			"/demo/guided-review",
 			"/developers",
 			"/changelog",
