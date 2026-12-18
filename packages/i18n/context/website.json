@@ -1462,6 +1462,15 @@
 			}
 		]
 	},
+	"navigation:agent_cost_calculator": {
+		"source": "Agent cost calculator",
+		"locations": [
+			{
+				"path": "apps/web/components/footer/index.tsx",
+				"line": 64
+			}
+		]
+	},
 	"navigation:compare_agents": {
 		"source": "Compare agents",
 		"locations": [
