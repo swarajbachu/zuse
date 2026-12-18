@@ -60,6 +60,10 @@ const getData = (t: WebsiteMessage) => ({
 		{ label: t("navigation:docs"), href: DOCS_URL },
 		{ label: t("navigation:sitemap"), href: "/sitemap.xml" },
 		{ label: t("navigation:dither_studio"), href: "/tools/dither" },
+		{
+			label: t("navigation:token_counter"),
+			href: "/tools/token-counter",
+		},
 		{ label: t("navigation:download"), href: DOWNLOAD_URL },
 		{ label: t("navigation:developers"), href: "/developers" },
 		{ label: t("navigation:pricing"), href: "/pricing" },

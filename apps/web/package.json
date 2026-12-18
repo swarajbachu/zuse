@@ -33,6 +33,7 @@
 		"fumadocs-core": "^16.9.1",
 		"fumadocs-mdx": "^15.0.8",
 		"fumadocs-ui": "^16.9.1",
+		"js-tiktoken": "^1.0.21",
 		"lucide-react": "^1.16.0",
 		"motion": "^12.23.24",
 		"next": "16.0.10",
